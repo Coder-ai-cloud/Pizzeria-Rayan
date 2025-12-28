@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Pizzeria Rayan – Informationen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===================== GRUNDSTIL ===================== */
+body {
+    margin: 0;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    color: #f5f5f5;
+    background:
+        radial-gradient(circle at top, rgba(192, 57, 43, 0.15), transparent 60%),
+        repeating-linear-gradient(
+            45deg,
+            #1a1a1a 0px,
+            #1a1a1a 10px,
+            #141414 10px,
+            #141414 20px
+        );
+    min-height: 100vh;
+}
+
+.zentriert { text-align: center; }
+
+h1 {
+    font-size: 36px;
+    margin: 20px 0;
+}
+
+p {
+    font-size: 20px;
+    line-height: 1.6;
+    padding: 0 20px;
+}
+
+/* ===================== LINKS ===================== */
+.maps-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #ed7a7a;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s, transform 0.2s;
+}
+.maps-link:hover {
+    color: #ff4c4c;
+    transform: translateY(-1px);
+}
+
+/* ===================== FRAME-ANIMATION ===================== */
+@keyframes framePulse {
+    0% { transform: scale(1); box-shadow: 0 10px 25px rgba(0,0,0,0.6); }
+    50% { transform: scale(1.02); box-shadow: 0 12px 28px rgba(255,122,122,0.6); }
+    100% { transform: scale(1); box-shadow: 0 10px 25px rgba(0,0,0,0.6); }
+}
+
+/* ===================== ALLGEMEINE BOXEN ===================== */
+.frame {
+    background: rgba(20,20,20,0.85);
+    padding: 15px;
+    max-width: 520px;
+    margin: 30px auto;
+    border-radius: 14px;
+}
+
+.frame-title {
+    font-size: 24px;
+    color: #d37878;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.frame-content {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.8s ease, opacity 0.5s ease;
+}
+
+.frame.open {
+    animation: framePulse 1.5s ease-in-out;
+}
+
+.frame.open .frame-content {
+    max-height: 2000px;
+    opacity: 1;
+}
+
+/* ===================== SPEISEKARTE ===================== */
+.menu-content img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 10px auto;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.menu-content img.zoomed {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 90%;
+    max-width: 600px;
+    height: auto;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    border-radius: 10px;
+}
+
+/* Overlay für Hintergrund beim Zoomen */
+.menu-overlay {
+    display: none;
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 900;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 600px) {
+    h1 { font-size: 28px; }
+    p { font-size: 18px; }
+    .frame-title { font-size: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="zentriert">
+    <h1>Informationen</h1>
+    <p>Bitte klicken Sie die Knöpfe</p>
+</div>
+
+<!-- KONTAKT -->
+<div class="frame">
+    <h2 class="frame-title" aria-expanded="false">Kontakt📱</h2>
+    <div class="frame-content">
+        <p>Handynummer: 0178 755 38 97<br><br>
+        Oder schreiben Sie uns bei Fragen auf WhatsApp an 😉<br>
+        <a href="https://wa.me/491787553897" class="maps-link" target="_blank">
+            📱 WhatsApp Chat starten
+        </a>
+        </p>
+    </div>
+</div>
+
+<!-- STANDORT -->
+<div class="frame">
+    <h2 class="frame-title" aria-expanded="false">Standort📍 & Öffnungszeiten🗓</h2>
+    <div class="frame-content">
+        <p>
+            Pizzeria Rayan<br>
+            Markt 8, 04420 Markranstädt<br><br>
+            Direkt neben der St. Laurentius Kirche 😁
+        </p>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=Pizzeria+Rayan+Markt+8+04420+Markranstädt" 
+           target="_blank" class="maps-link">
+           📍 Standort in Google Maps öffnen
+        </a>
+
+        <p><br>
+            Mo–So<br>
+            11:00 – 22:00 Uhr
+        </p>
+    </div>
+</div>
+
+<!-- SPEISEKARTE -->
+<div class="frame">
+    <h2 class="frame-title" aria-expanded="false">Unsere Speisekarte🍕</h2>
+    <div class="frame-content menu-content">
+        <img src="Rayankarte1.jfif" alt="Speisekarte Seite 1">
+        <img src="Rayankarte2.jfif" alt="Speisekarte Seite 2">
+        <img src="Rayankarte3.jfif" alt="Speisekarte Seite 3">
+    </div>
+</div>
+
+<!-- Overlay für Zoom -->
+<div class="menu-overlay"></div>
+
+<!-- JAVASCRIPT -->
+<script>
+document.querySelectorAll('.frame-title').forEach(title => {
+    title.addEventListener('click', () => {
+        const frame = title.parentElement;
+        frame.classList.toggle('open');
+        // Accessibility
+        const expanded = frame.classList.contains('open');
+        title.setAttribute('aria-expanded', expanded);
+    });
+});
+
+// Zoom-Funktion für Bilder
+const overlay = document.querySelector('.menu-overlay');
+document.querySelectorAll('.menu-content img').forEach(img => {
+    img.addEventListener('click', () => {
+        img.classList.add('zoomed');
+        overlay.style.display = 'block';
+    });
+});
+
+// Klick auf Overlay schließt Zoom
+overlay.addEventListener('click', () => {
+    document.querySelectorAll('.menu-content img.zoomed').forEach(img => {
+        img.classList.remove('zoomed');
+    });
+    overlay.style.display = 'none';
+});
+</script>
+
+</body>
+</html>
